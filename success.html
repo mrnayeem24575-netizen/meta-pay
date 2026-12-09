@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Verifying Payment...</title>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:40px;background:#f5f7fb;">
+  <div style="max-width:400px;margin:auto;background:#fff;padding:28px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,0.08);">
+    <h2 style="color:#16a34a;">✅ পেমেন্ট সম্পন্ন হয়েছে!</h2>
+    <p style="color:#444;">অটোমেটিক ব্যালেন্স যোগ করতে নিচের বাটনে চাপুন:</p>
+    <a id="btn" style="display:inline-block;margin-top:12px;padding:14px 28px;background:#229ED9;color:#fff;text-decoration:none;border-radius:10px;font-weight:bold;">🚀 Open Telegram Bot</a>
+  </div>
+  <script>
+    const p = new URLSearchParams(window.location.search);
+    const tx = p.get("transactionId") || p.get("transaction_id") || "";
+    const bot = "MetaMarketTopBot";
+    const link = tx ? `https://t.me/${bot}?start=spverify_${tx}` : `https://t.me/${bot}`;
+    document.getElementById("btn").href = link;
+    if (tx) setTimeout(() => { window.location.replace(link); }, 300);
+  </script>
+</body>
+</html>
